@@ -111,6 +111,8 @@ Go to the selected_run_139_999_eliadeS7 folder
 
     cd selected_run_139_999_eliadeS7
 
+## 3. Linking LUTs:
+
 Copy python script to this folder:
 
     cp -p ~/py_calib/tools/prep_py_calib.py .
@@ -143,27 +145,23 @@ Comment: If one needs to unlink for whatever reason, the following command will 
 
     unlink LUT_RECALL.json
 
-(_Observation 1:_ You link the LUT with a file that is used for similar calibration, i.e. if it was used before for 60Co, you can use it for other 60Co experiments. Always check to see if the parameters match with your data!
+Check in _~/py_calib/_ that the symbolic links are correct
 
-_Observation 2:_ When you open the current folder via ls –ltr, you will see something like this if it worked
-lrwxrwxrwx 1 eliade eliade 70 mar 14 13:12 LUT_ELIADE.json ->/home/eliade/onlineEliade/LookUpTables/s5/LUT_ELIADE_S1_CL34_60Co.json)
+## 4. Running calibration:
 
-- Do the same thing for RECALL
+     cd /eliadedisks/sX/selector_name/selected_run_139_999_eliadeS7
 
-_~/py_calib$ ln -s /home/eliade/onlineEliade/LookUpTables/s5/new_LUT_RECALL_RUN144.json LUT_RECALL.json_ 
+Run the program
+    
+     py_calib.py -s 7 -r 141 -d 100 140
 
-IF IT DOESN'T WORK USE THE UNLINK FUNCTION FROM TERMINAL AND STARTOVER WITH THE LINKING
+if needed use
 
-_unlink LUT_RECALL.json_
+     py_calib.py --h
 
-- Go to eliadedisks, select your server and choose the folder in which you want the root files, for this example, I used selector_dmitry (if there is _selector_dmitry don't use it, it's outdated)
 
-_/eliadedisks/s5/selector_dmitry_
-(Look into the folder if you want to see what's in there)
+You will 
 
-- Use the code run_me.sh with the number of the current run (the current run is 145 so choose 145):
-
-_/eliadedisks/s5/selector_dmitry$ ./run_me.sh 145_
 
 You will obtain the root version.
 (Before you start the program, check the run_me file to be sure that we are using the correct LUTs)
