@@ -8,7 +8,7 @@ by Teodora Sebe, Dmitry Testov and Paul Parlea (2024)
   
 1. Enable the DAQ on the server (s1-...s9)
 - Connect to the server: 
-ssh eliade@172.18.4.13X (where x is 1,2,3,4,5,6,7,8 or 9, x=the number of the server that you are using) or e1/e2/e3/e4
+ssh eliade@172.18.4.13X (where x= 1,2,3,4,5,6,7,8 or 9; it is the number of the server that you are using) or e1/e2/e3/e4
 
 _TIP_:If you don't know what is the corresponding server for the detector that you are using, access this link:
     http://git-hub-eli.eli-np.ro/~webac/installed/mediawiki/mediawiki-1.24.2/index.php/ELIADE_LUT
@@ -36,7 +36,7 @@ _TIP2:_  you can exit PHA.conf by pressing _:q_
 
 _run.py -l local.xml_
 
-2. Open the daq GUI: Access 172.18.4.13X/controller (where x is 1,2,3,4,5,6,7,8 or 9,) on Firefox and press the "Configure" button. Fill in the type of source that you are using and press Start.
+2. Open the daq GUI: Access 172.18.4.13X/controller (where X is 1,2,3,4,5,6,7,8 or 9) on Firefox and press the "Configure" button. Fill in the type of source that you are using and press Start.
 
 4. Press STOP and check if the data are on the disks (example /eliadedisks/s5/root_file)
 i.e: Wait 10-15 mins so that enough data is taken then press Stop. Close the server (it appears as eliadeS5). Go to the machine that you want to use for the data analyse.
@@ -60,7 +60,7 @@ In order to check if the data is saved, enter the path from above on Terminal (s
 
 # CALIBRATION
 
-## 1. Update the database (json) with new run enrties. 
+## 1. Update the database (json) with new run entries. 
 For this, you have to access the json database from py_calib:
 
     cd ~/py_calib/json/GetRunTable
@@ -83,7 +83,7 @@ Check if the update was done by accessing the data folder
     cd ~/py_calib/json/GetRunTable/data
 
 
-Open tmp_ES_X_log.json file with any editor, check if the file is updated (you should see the latest run), correct it if needed:
+Open tmp_ES_X_log.json file with any editor (where X is 1,2,3,4,5,6,7,8 or 9) and check if the file is updated. You should see the latest run, correct it if needed:
 
     {
         "runNumber": 139,
@@ -97,7 +97,7 @@ Open tmp_ES_X_log.json file with any editor, check if the file is updated (you s
 
 Copy the missing runs from tmp_ES_X_log.json to ~/py_calib/json/run_table_SX.json using any editor
 
-**IMPORTANT: RESPECT ALL THE SINTAXIS OF JSON STRUCTURE **
+**IMPORTANT: RESPECT THE SYNTAX OF JSON FILES ! **
 
 ## 2. Converting TH2F to ASCII:
 
