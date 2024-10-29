@@ -139,11 +139,11 @@ If the links are not okay or script fails updates links manually:
     ln -s ~/onlineEliade/LookUpTables/s5/LUT_ELIADE_S1_CL34_60Co.json LUT_ELIADE.json
     ln -s ~/onlineEliade/LookUpTables/s5/LUT_RECALL_S4_RUN52.json LUT_ELIADE.json
 
-Comment: to unlink use:
+Comment: If one needs to unlink for whatever reason, the following command will be used:
 
     unlink LUT_RECALL.json
 
-(_Observation 1:_ You link the Lut with with a file that is used for similar calibration, i.e if it was used before for 60Co, you can use it for other 60Co experiments. Always check to see if the parameters match with your data
+(_Observation 1:_ You link the LUT with a file that is used for similar calibration, i.e. if it was used before for 60Co, you can use it for other 60Co experiments. Always check to see if the parameters match with your data!
 
 _Observation 2:_ When you open the current folder via ls –ltr, you will see something like this if it worked
 lrwxrwxrwx 1 eliade eliade 70 mar 14 13:12 LUT_ELIADE.json ->/home/eliade/onlineEliade/LookUpTables/s5/LUT_ELIADE_S1_CL34_60Co.json)
