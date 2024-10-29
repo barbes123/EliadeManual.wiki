@@ -113,7 +113,8 @@ Go to the selected_run_139_999_eliadeS7 folder
 
 Copy python script to this folder:
 
-    cp -p /data10/live/IT/py_calib/tools/prep_py_calib.py .
+    cp -p ~/py_calib/tools/prep_py_calib.py .
+
 
 Edit it and insert the correct LUTs:
 
