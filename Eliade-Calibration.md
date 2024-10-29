@@ -10,7 +10,10 @@ by Teodora Sebe, Dmitry Testov and Paul Parlea (2024)
 - Connect to the server: 
 ssh eliade@172.18.4.13X (where x is 1,2,3,4,5,6,7,8 or 9, x=the number of the server that you are using) or e1/e2/e3/e4
 
-_TIP_:If you don't know what is the corresponding server for the detector that you are using, access Eliade Wiki, enter Look Up Tables and search for that detector. The corresponding server will be on the right side of the table.
+_TIP_:If you don't know what is the corresponding server for the detector that you are using, access this link:
+    http://git-hub-eli.eli-np.ro/~webac/installed/mediawiki/mediawiki-1.24.2/index.php/ELIADE_LUT
+
+and search for that detector. The corresponding server will be on the right side of the table.
 
 - check you should be in ~/DELILA directory
 
