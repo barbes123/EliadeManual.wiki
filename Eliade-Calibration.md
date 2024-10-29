@@ -83,7 +83,7 @@ Check if the update was done by accessing the data folder
     cd ~/py_calib/json/GetRunTable/data
 
 
-Open tmp_ES_X_log.json file with any editor (where X is 1,2,3,4,5,6,7,8 or 9) and check if the file is updated. You should see the latest run, correct it if needed:
+Open tmp_ES_X_log.json file with any editor (where X is 1,2,3,4,5,6,7,8 or 9) and check if the file is updated. You should see the latest run at the top of the file, otherwise correct it if needed:
 
     {
         "runNumber": 139,
@@ -95,7 +95,7 @@ Open tmp_ES_X_log.json file with any editor (where X is 1,2,3,4,5,6,7,8 or 9) an
         "distance": "99"
     },
 
-Copy the missing runs from tmp_ES_X_log.json to ~/py_calib/json/run_table_SX.json using any editor
+Should this be the case, copy the missing run(s) from tmp_ES_X_log.json to ~/py_calib/json/run_table_SX.json using any editor.
 
 **IMPORTANT: RESPECT THE SYNTAX OF JSON FILES ! **
 
@@ -107,11 +107,13 @@ Navigate to the selector files
 
 In the root environment run:
 
-    hconverter("selected_run_140_0_eliadeS7.root")
+    hconverter("selected_run_YYY_ZZZ_eliadeS7.root")
 
-Go to the selected_run_139_999_eliadeS7 folder
+YYY is the run number and ZZZ is the version number (0, 1, 2 ... for individual dataset files; 999 for all individual datasets merged into one file)
 
-    cd selected_run_139_999_eliadeS7
+Go to the selected_run_YYY_ZZZ_eliadeSX folder
+
+    cd selected_run_YYY_ZZZ_eliadeSX
 
 ## 3. Linking LUTs:
 
@@ -151,32 +153,32 @@ Check in _~/py_calib/_ that the symbolic links are correct
 
 ## 4. Running calibration:
 
-     cd /eliadedisks/sX/selector_name/selected_run_139_999_eliadeS7
+     cd /eliadedisks/sX/selector_name/selected_run_YYY_ZZZ_eliadeS7
 
 Run the program
     
-     py_calib.py -s 7 -r 141 -d 100 140
+     py_calib.py -s X -r YYY -d 100 140
 
 if needed use
 
      py_calib.py --h
 
 
-You will get the results in _calib_res_141.json_ file and also many plot in the_figures_ folder. Please, check that all the domains are present, check the linearity of calibrations, the efficiencies, peak-to-total and resolutions for each domain. If you are happy you may proceed to the next step.
+You will get the results in _calib_res_YYY.json_ file and also many plot in the_figures_ folder. Please, check that all the domains are present, check the linearity of calibrations, the efficiencies, peak-to-total and resolutions for each domain. If you are happy you may proceed to the next step.
 
 To upload new calibration to the LUT table;
 
-    lut.add.calib /home/eliade/onlineEliade/LookUpTables/s7/LUT_CL33_S7_20241022_BGRW.json calib_res_141.json
+    lut.add.calib /home/eliade/onlineEliade/LookUpTables/sX/LUT_CL33_S7_20241022_BGRW.json calib_res_YYY.json
 
 It will create a file which contains new calibration. 
 
-   /home/eliade/onlineEliade/LookUpTables/s7/newcalib_LUT_CL33_S7_20241022_BGRW.json
+   /home/eliade/onlineEliade/LookUpTables/sX/newcalib_LUT_CL33_S7_20241022_BGRW.json
 
 
 In the 
-    selected_run_139_999_eliadeS7
+    selected_run_YYY_ZZZ_eliadeSX
 
-you will  symbolic links to old and new LUTs. You may use meld (or similar) to check the differences.
+you will see symbolic links to old and new LUTs. You may use meld (or similar) to check the differences.
 
 Rename the new LUT and update the _run_me.sh_. 
 
