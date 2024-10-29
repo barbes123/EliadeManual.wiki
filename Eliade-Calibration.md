@@ -160,68 +160,24 @@ if needed use
      py_calib.py --h
 
 
-You will 
+You will get the results in _calib_res_141.json_ file and also many plot in the_figures_ folder. Please, check that all the domains are present, check the linearity of calibrations, the efficiencies, peak-to-total and resolutions for each domain. If you are happy you may proceed to the next step.
+
+To upload new calibration to the LUT table;
+
+    lut.add.calib /home/eliade/onlineEliade/LookUpTables/s7/LUT_CL33_S7_20241022_BGRW.json calib_res_141.json
+
+It will create a file which contains new calibration. 
+
+   /home/eliade/onlineEliade/LookUpTables/s7/newcalib_LUT_CL33_S7_20241022_BGRW.json
 
 
-You will obtain the root version.
-(Before you start the program, check the run_me file to be sure that we are using the correct LUTs)
+In the 
+    selected_run_139_999_eliadeS7
 
-- Run the file in ROOT just to check the file
+you will  symbolic links to old and new LUTs. You may use meld (or similar) to check the differences.
 
-_/eliadedisks/s5/selector_dmitry$ root selected_run_144_0_eliadeS5.root_
+Rename the new LUT and update the _run_me.sh_. 
 
-- Use hconverter.C to get the folder with the spectra
+Run again the analysis to apply (and check) the calibration. The TH2F should be well calibrated:
 
-_.L ~/onlineEliade/tools/hconverter.C+_
-_hconverter("selected_run_145_0_eliadeS5.root")_
-_.q_
-
-- Go to the created folder /eliadedisks/s5/selector_dmitry/selected_run_145_0_eliadeS5
-
-- Run py_calib.py for the current run, in the correct server, with the appropriate domain
-
-_/eliadedisks/s5/selector_dmitry/selected_run_145_0_eliadeS5$ py_calib.py -s 5 -r 145 -d 100 140_
-
-It has to find the peaks. If it doesn't find them, then go in the program and change the parameters (exp: change the domain limits so that the peaks are in them)
-
-- Check if the results are saved in the calib_res_145.json file
-
-_/eliadedisks/s5/selector_dmitry/selected_run_145_0_eliadeS5$ less calib_res_145.json_
-
-TIP: you will see that there are to types- 1 is for the cores and 2 the ones for the segments
-(First, check if the file actually exists with ls -ltr in the command line from the Terminal)
-
-- Add the calibration to the LUT
-
-_/eliadedisks/s5/selector_dmitry/selected_run_145_0_eliadeS5$ lut.add.calib ~/onlineEliade/LookUpTables/s5/LUT_ELIADE_S1_CL34_60Co.json calib_res_145.json_
-
-- Check if the new LUT is correct by coparing the data from calib_res_145.json with the data from newcalib_LUT_ELIADE_S5_CL35_60Co.json. If the data is the same, then everithing is alright.
-
-_Mention_: calib_res is in eliadedisks/s5/selector_dmitry/selected_run_145_0_eliadeS5 and the newcalib_LUT file is in /onlineEliade/LookUpTables/s5
-
-- Replace the old LUT with the new (so that it can be uploaded in the run_me.sh program) in the LookUpTables/s5 folder:
-
-_mv newcalib_LUT_ELIADE_S5_CL34_60Co.json LUT_ELIADE_S5_CL34_60Co.json_
-
-- Go back to the selector_dmitry folder (eliadedisks/s5/selector_dmitry) and run again the run_me.sh program
-
-_./run_me.sh 145_
-
-- Check if the calibration was applied by using ROOT
-
-_root selected_run_145_0_eliadeS5.root_
-
-*in ROOT
-_root [1] .ls_
-
-_root [2] mDelila->Draw("col")_
-
-And you click right on the axis and select SetLogZ and you will see the spectras (if you want to see each spectra individuali, click right in the screen and choose SetShowProjection and move the mouse to a channel).
-_Mention_: If you want to see the efficiency/resolution etc, go to the folder that contains the spectras (the one you obtain after you apply hconvertor, selected_run_145_0_eliadeS5) and enter the figures folder:
-
-_/eliadedisks/s5/selector_dmitry/selected_run_145_0_eliadeS5/figures_
-
-Then, to see the graphs use:
-
-_/eliadedisks/s5/selector_dmitry/selected_run_145_0_eliadeS5/figures$ evince dom_123_res.eps dom_122_eff.eps_
-
+    mEliade->Draw("col") 
