@@ -8,7 +8,7 @@ by Teodora Sebe, Dmitry Testov and Paul Parlea (2024)
   
 1. Enable the DAQ on the server (s1-...s9)
 - Connect to the server: 
-ssh eliade@172.18.4.13X (where x= 1,2,3,4,5,6,7,8 or 9; it is the number of the server that you are using) or e1/e2/e3/e4
+ssh eliade@172.18.4.13X (where X = 1,2,3,4,5,6,7,8 or 9; it is the number of the server that you are using) or e1/e2/e3/e4
 
 _TIP_:If you don't know what is the corresponding server for the detector that you are using, access this link:
     http://git-hub-eli.eli-np.ro/~webac/installed/mediawiki/mediawiki-1.24.2/index.php/ELIADE_LUT
@@ -107,9 +107,10 @@ Navigate to the selector files
 
 In the root environment run:
 
-    hconverter("selected_run_YYY_ZZZ_eliadeS7.root")
+    hconverter("selected_run_YYY_ZZZ_eliadeSX.root")
 
-YYY is the run number and ZZZ is the version number (0, 1, 2 ... for individual dataset files; 999 for all individual datasets merged into one file)
+
+X is the server number, YYY is the run number and ZZZ is the version number (Z = 0, 1, 2 ... for individual dataset files; Z = 999 for all individual datasets merged into one file). This will create a folder with the same name as the root file you just executed.
 
 Go to the selected_run_YYY_ZZZ_eliadeSX folder
 
@@ -139,10 +140,12 @@ Check in the symbolic links:
      
       ~/py_calib/
 
-If the links are not okay or script fails updates links manually:
+If the links are not okay or script fails, update the links manually:
 
     cd ~/py_calib/json/
+
     ln -s ~/onlineEliade/LookUpTables/s5/LUT_ELIADE_S1_CL34_60Co.json LUT_ELIADE.json
+
     ln -s ~/onlineEliade/LookUpTables/s5/LUT_RECALL_S4_RUN52.json LUT_ELIADE.json
 
 Comment: If one needs to unlink for whatever reason, the following command will be used:
@@ -159,12 +162,14 @@ Run the program
     
      py_calib.py -s X -r YYY -d 100 140
 
-if needed use
+100 and 140 are, respectively, the startpoint and endpoint of the channel interval for which we do the calibration. They may be adjusted as necessary depending on the circumstances.
+
+If needed, run the following command for some quick on-board help:
 
      py_calib.py --h
 
 
-You will get the results in _calib_res_YYY.json_ file and also many plot in the_figures_ folder. Please, check that all the domains are present, check the linearity of calibrations, the efficiencies, peak-to-total and resolutions for each domain. If you are happy you may proceed to the next step.
+You will get the results in _calib_res_YYY.json_ file and also many plots in the _figures_ folder. Please, check that all the domains are present, check the linearity of calibrations, the efficiencies, peak-to-total and resolutions for each domain. If you are happy, you may proceed to the next step.
 
 To upload new calibration to the LUT table;
 
