@@ -93,6 +93,8 @@ Open tmp_ES_X_log.json file with any editor, check if the file is updated (you s
         "distance": "99"
     },
 
+Copy the missing runs from tmp_ES_X_log.json to ~/py_calib/json/run_table_SX.json using any editor
+
 **IMPORTANT: RESPECT ALL THE SINTAXIS OF JSON STRUCTURE **
 
 ## 2. Converting TH2F to ASCII:
@@ -128,7 +130,7 @@ Run the script:
 
 Check in the symbolic links: 
      
-      _~/py_calib/_
+      ~/py_calib/
 
 If the links are not okay or script fails updates links manually:
 
