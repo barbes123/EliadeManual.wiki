@@ -1,5 +1,6 @@
 ELIADE DAQ&CALIBRATION 
-by Teodora Sebe, Dmitry Testov and Paul Parlea (2024)
+
+by Dmitry Testov, Teodora Sebe, and Paul Parlea (2024)
 
 
 # DATA ACQUISITION
