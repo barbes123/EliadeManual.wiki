@@ -28,7 +28,7 @@ Merge data from different sources
 
     ./merged_addback_plus.py -60Co 1 161 999 -152Eu 1 162 999 -22Na 2 163 999
 
-# AddBack from simulations
+# AddBack From simulations
 
 The soft is in
 
