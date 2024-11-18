@@ -54,7 +54,7 @@ the increment is set to 100; modify if needed.
 
 Run:
 
-    addback_run.sh 3 3 100 1500
+    ./addback_run.sh 3 3 100 1500
 
 It will run the following scripts:
 
@@ -71,14 +71,12 @@ and converted in ascii in
 
 the best I was able to do up to now to calculate add back automatically is this
 
-    ./addback_60Co_new.sh 1 4 800
+    cd addback_run_3_1400_eliadeS10
 
-It will give something like that on screen, addback factor still to be calculated manually from this 
+    ~/onlineEliade/tools/AddBackSimTools/addback_60Co_new.sh 1 4 800
 
-    Fold 1	     0      0    1   1    800.00    2.601    4.742     31799    800.00    2.6   11431   1.824   1.823    1.000000   0.00
+if you stay inside selector_dmitry and run: 
 
-    Fold 2	     0      0    1   1    800.00    2.728    5.061     40018    799.93    2.7   13591   1.888   1.823    1.000089   0.00
+    ~/onlineEliade/tools/AddBackSimTools/addback_60Co_new.sh 1 4 100 1500
 
-    Fold 3	     0      0    1   1    800.00    2.738    5.103     40605    799.92    2.7   13711   1.906   1.823    1.000097   0.00
-
-    Fold 4	     0      0    1   1    800.00    2.738    5.106     40623    799.92    2.7   13713   1.907   1.823    1.000097   0.00
+it will produce the txt file with all results (all folds and energies). More details later. Now for me it works just for one energy but it updates the result file if runs multiple times. To be fixed later.
