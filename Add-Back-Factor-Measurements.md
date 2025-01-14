@@ -8,13 +8,17 @@ Navigate to AddbAck folder
 
     _file0->cd("AddBack")
 
-Run script
+Run script _GetAddBack_, this calculates addback using Fold1
     
     GetAddBack(mFoldSpecSum_1)
 
 Exit root and move file
 
     mv addbackspectra.root addback_run_158_999_eliadeS2.root
+
+Or use _GetAddBackNew_, this calculates addback using HPGe_single spectrum (instead of Fold1).
+
+       GetAddBackNew("selected_run_170_999_eliadeS1.root")
 
 In the root shell run
 
