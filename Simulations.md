@@ -18,6 +18,9 @@ In /eliadedisks/simul/root_files:
     
     ln -s 10M_unshielded_100keV/sorted_AppsSim_0.root run3_100_eliadeS10.root
 
+Pyhton script _run_time_sort.py_ runs this command, copy it from ~/onlineEliade/tools/AddBackSimTools to your folder and run, provide run number.
+
+
 In /eliadedisks/simul/selector_files: 
     
      ./run_me_sim.sh 3 3 100 100
