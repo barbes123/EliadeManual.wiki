@@ -80,15 +80,15 @@ the best I was able to do up to now to calculate add back automatically is this
 
     cd addback_run_3_1400_eliadeS10
 
-    ~/onlineEliade/tools/AddBackSimTools/addback_60Co_new.sh 1 4 800
+    ~/onlineEliade/tools/AddBackSimTools/addback_monoe.sh 1 4 800
 
 if you stay inside selector_dmitry and run: 
 
-    ~/onlineEliade/tools/AddBackSimTools/addback_60Co_new.sh [run] [foldFrom] [foldTo] [energyFrom] [energyTo]
+    ~/onlineEliade/tools/AddBackSimTools/addback_monoe.sh[run] [foldFrom] [foldTo] [energyFrom] [energyTo]
 
 example
     
-    ~/onlineEliade/tools/AddBackSimTools/addback_60Co_new.sh 5 1 4 1600
+    ~/onlineEliade/tools/AddBackSimTools/addback_monoe.sh 5 1 4 1600
 
    
 
