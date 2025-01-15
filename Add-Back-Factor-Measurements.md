@@ -58,17 +58,15 @@ the increment is set to 100; modify if needed.
 
 Run:
 
-    ./addback_run.sh 3 3 100 1500
-or
-
-    ~/onlineEliade/tools/AddBackSimTools/addback_run.sh 5 5 1600 1600
+    ~/onlineEliade/tools/AddBackSimTools/addback_run.sh 5 5 1600 1600 0
 
 
 It will run the following scripts:
 
     addback_me.C
-    GetAddBack.C
+    GetAddBack.C (if flag is "1" - Fold 1) or GetAddBackNew.C (if flag is "0" - HPGe_single)
     hconverter_ab.C
+
 
 And will produce this type of files: 
 
