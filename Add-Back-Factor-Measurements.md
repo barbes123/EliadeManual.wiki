@@ -84,6 +84,12 @@ the best I was able to do up to now to calculate add back automatically is this
 
 if you stay inside selector_dmitry and run: 
 
-    ~/onlineEliade/tools/AddBackSimTools/addback_60Co_new.sh 1 4 100 1500
+    ~/onlineEliade/tools/AddBackSimTools/addback_60Co_new.sh [run] [foldFrom] [foldTo] [energyFrom] [energyTo]
 
-it will produce the txt file with all results (all folds and energies). More details later. Now for me it works just for one energy but it updates the result file if runs multiple times. To be fixed later.
+example
+    
+    ~/onlineEliade/tools/AddBackSimTools/addback_60Co_new.sh 5 1 4 1600
+
+   
+
+it will produce a _*.json_ file with all results (all folds and energies). More details later. Now for me it works just for one energy but it updates the result file if runs multiple times. To be fixed later.
