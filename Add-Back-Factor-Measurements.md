@@ -92,4 +92,4 @@ example
 
    
 
-it will produce a _*.json_ file with all results (all folds and energies). More details later. Now for me it works just for one energy but it updates the result file if runs multiple times. To be fixed later.
+it will produce a _*.txt_ file with all results (all folds and energies). More details later. Now for me it works just for one energy but it updates the result file if runs multiple times. To be fixed later.
