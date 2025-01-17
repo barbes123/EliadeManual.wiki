@@ -20,6 +20,8 @@ In /eliadedisks/simul/root_files:
 
 Pyhton script _run_time_sort.py_ runs this command, copy it from ~/onlineEliade/tools/AddBackSimTools to your folder and run, provide run number.
 
+    ~/onlineEliade/tools/AddBackSimTools/run_time_sort.py 7
+
 
 In /eliadedisks/simul/selector_files: 
     
