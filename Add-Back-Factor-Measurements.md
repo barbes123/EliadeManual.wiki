@@ -1,3 +1,19 @@
+# AddBack short hand:
+
+## From data:
+
+1.
+
+     ~/onlineEliade/tools/AddBackSimTools/addback_run.sh 27 27 999 999 1 3
+
+2.
+
+    py_addback.py -s 3 -r 27 -folds 1 4
+
+3.
+  
+     ~/onlineEliade/tools/AddBackSimTools/addback_run.sh 27 27 999 999 1 3
+
 # AddBack From real data
 
 Open file: 
