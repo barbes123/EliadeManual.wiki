@@ -12,7 +12,7 @@
 
 3.
   
-     ~/onlineEliade/tools/AddBackSimTools/addback_run.sh 27 27 999 999 1 3
+      ab.merge -60Co 1 161 999 -152Eu 1 162 999 -22Na 1 163 999 -54Mn 1 165 999 -137Cs 1 167 999 -56Co 1 170 999 -sim 7 -folds 1
 
 # AddBack From real data
 
