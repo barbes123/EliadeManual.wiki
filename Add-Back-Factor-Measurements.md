@@ -11,9 +11,19 @@
      ab.run -r 161 161 -v 0 0 -s 1 -ab 1
 
 
+it will produced _addback_run_161_0_eliadeS1.root_ and _ts_run_161_0_eliadeS1.root_ and converts TH1 and TH2 to ascii
+
 2.
 
-    py_addback.py -s 3 -r 27 -folds 1 4
+    cd addback_run_161_0_eliadeS1
+
+and
+
+    ab.addback -s 3 -r 27 -folds 1 4
+
+or if from the correct folder it can pick up information automatically:
+
+    ab.addback
 
 3.
   
