@@ -1,6 +1,6 @@
 # AddBack short hand:
 
-## From data use 1.1 (will be obsolete) or 1.2:
+Use 1.1 (will be obsolete) or 1.2:
 
 1.1
 
