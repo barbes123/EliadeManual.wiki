@@ -1,10 +1,15 @@
 # AddBack short hand:
 
-## From data:
+## From data use 1.1 (will be obsolete) or 1.2:
 
-1.
+1.1
 
      ~/onlineEliade/tools/AddBackSimTools/addback_run.sh 27 27 999 999 1 3
+
+1.2 or use py alternative:
+
+     ab.run -r 161 161 -v 0 0 -s 1 -ab 1
+
 
 2.
 
