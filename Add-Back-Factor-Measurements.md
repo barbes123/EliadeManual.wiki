@@ -29,6 +29,17 @@ or if from the correct folder it can pick up information automatically:
   
       ab.merge -60Co 1 161 999 -152Eu 1 162 999 -22Na 1 163 999 -54Mn 1 165 999 -137Cs 1 167 999 -56Co 1 170 999 -sim 7 -folds 1 -fit None
 
+# Fold Spectra
+
+     hconverter("selected_run_161_999_eliadeS1.root","mFoldSpecSum_1",16384,0,"AddBack")
+
+
+# AddBack Time Spectra:
+
+     plot_S1_ts.py
+
+
+
 # AddBack From real data
 
 Open file: 
