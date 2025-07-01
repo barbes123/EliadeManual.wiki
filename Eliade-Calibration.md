@@ -191,3 +191,22 @@ Rename the new LUT and update the _run_me.sh_.
 Run again the analysis to apply (and check) the calibration. The TH2F should be well calibrated:
 
     mEliade->Draw("col") 
+
+
+## 5. Check calibration in time:
+
+In root_files run (use -h for options): 
+
+    bulk_extract_times.py -r 186 -vol 0 99
+
+Copy file 
+
+    duration_186_eliadeS7.json
+
+to selector_files directory
+
+Run:
+
+     py_b -r 186 -s 7 -prefix mDelila -d 110 114 -vol 0 99 --fitrange 300
+
+(--fitrange 300 for CeBr)
