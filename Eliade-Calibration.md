@@ -207,6 +207,9 @@ to selector_files directory
 
 Setup LUT_RECALL.conf to point to the correct file from py_calib/json/lut_recall
 
+     LUT_RECALL.json -> json/lut_recall/60Co.json
+
+
 Run:
 
      py_b -r 186 -s 7 -prefix mDelila -d 110 114 -vol 0 99 --fitrange 300
