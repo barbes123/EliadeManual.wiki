@@ -14,7 +14,7 @@ Merging processed files from each run1 to run2 for all excising volumes
 
 ***
 
-Do calibration for all versions
+Do calibration for all versions; provide links for LUT_ELIADE.json and LUT_RECALL.json in ~/py_calib/
 
     ~/onlineEliade/tools/root_hist_to_ascii.py
 
