@@ -17,3 +17,5 @@ Merging processed files from each run1 to run2 for all excising volumes
 Do calibration for all versions
 
     ~/onlineEliade/tools/root_hist_to_ascii.py
+
+    calib.all
