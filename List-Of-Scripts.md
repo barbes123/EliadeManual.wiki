@@ -18,4 +18,6 @@ Do calibration for all versions
 
     ~/onlineEliade/tools/root_hist_to_ascii.py
 
+short command
+
     calib.all
