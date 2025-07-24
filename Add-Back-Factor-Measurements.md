@@ -15,9 +15,13 @@ it will produced _addback_run_161_0_eliadeS1.root_ and _ts_run_161_0_eliadeS1.ro
 
 2.
 
-    cd addback_run_161_0_eliadeS1
+2.1    Link corerct LUT_RECALL.json in py_calib
 
-and
+2.2    Change directory
+    
+       cd addback_run_161_0_eliadeS1
+
+2.3 run:
 
     ab.addback -s 3 -r 27 -folds 1 4
 
