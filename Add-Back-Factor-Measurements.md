@@ -8,7 +8,7 @@ Use 1.1 (will be obsolete) or 1.2:
 
 1.2 or use py alternative:
 
-     ~/onlineEliade/tools/AddBackSimTools/addback_run.py -r 100 100 -v 999 999 -s 4
+     ~/onlineEliade/tools/AddBackSimTools/addback_run.py -r 100 100 -v 999 999 -s 4 -ab 1
 
 
 it will produced _addback_run_161_0_eliadeS1.root_ and _ts_run_161_0_eliadeS1.root_ and converts TH1 and TH2 to ascii
