@@ -92,6 +92,8 @@ Arrange the symbolic links as below:
 
     run3_200_eliadeS10.root -> ../root_files/10M_unshielded_200keV/sorted_AppsSim_0.root
 
+Time sorting and linking can be done by: make_time_sort.py and make_link.py (adjust to your case and copy to root_files) from ~/onlineEliade/tools/AddBackSimTools
+
 where 3 is a run number (can be any); 200 is the energy in keV; and 10 is the serverID for sim. Then:
 
     cd /eliadedisks/simul/selector_dmitry
@@ -130,12 +132,25 @@ the best I was able to do up to now to calculate add back automatically is this
 
 if you stay inside selector_dmitry and run: 
 
-    ~/onlineEliade/tools/AddBackSimTools/addback_monoe.sh[run] [foldFrom] [foldTo] [energyFrom] [energyTo]
+    ~/onlineEliade/tools/AddBackSimTools/addback_monoe.sh[run] [foldFrom] [foldTo] [energyFrom] [energyTo] [numberOfEvents]
 
 example
     
-    ~/onlineEliade/tools/AddBackSimTools/addback_monoe.sh 5 1 4 1600
+    ~/onlineEliade/tools/AddBackSimTools/addback_monoe.sh 5 1 4 1600 1e7
 
+numberOfEvents is number of simulated events (for efficiency)
    
 
-it will produce a _*.txt_ file with all results (all folds and energies). More details later. Now for me it works just for one energy but it updates the result file if runs multiple times. To be fixed later.
+To further make it faster use (adjust to your needs) run_ab_all.sh
+
+
+    #!/bin/bash
+    for run in {200..207}; do
+        ~/onlineEliade/tools/AddBackSimTools/addback_run.sh $run $run 200 900 0
+        ~/onlineEliade/tools/AddBackSimTools/addback_monoe.sh $run 1 4 200 900 1e7
+    done
+
+
+
+
+it will produce a _*.txt_ file with all results (all folds and energies). 
