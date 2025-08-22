@@ -5,6 +5,9 @@
 # Use Andrei P.
 
     git clone https://github.com/32-Byte/GammaSet.git
+    git submodule update --init --recursive
+
+
 
 Cd to GammaSet
     
