@@ -17,12 +17,6 @@ Compilation
 
     g++ -g -O0 -o gammaset gammaset.cpp ./src/*.cpp -I./include `root-config --glibs --cflags --libs`
 
-in py_calib_aa.py setup path variable
-
-    path = '/data10/live/IT/GammaSet'
-
-
-
 
 # GammaSet Spectrum Analysis Workflow
 
