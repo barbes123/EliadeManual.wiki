@@ -43,9 +43,10 @@ This document outlines the workflow for energy calibration and spectrum analysis
 - Key command structure:
   ```python
   command_line = (
-      f"{path}/gammaset -f selected_run_{runnumber}_{volume}_eliadeS{server}.root "
-      f"-rp {lut_recall_file} -sc {start_col} -ec {end_col} -s {source} "
-      f"-pd {poly_degree} -fd {final_degree} -br {fit_range} -peakthresh {threshold}"
+      f"{path}/gammaset -f selected_run_{my_params.runnbr}_{volnbr}_eliadeS{my_params.server}.root "
+      f"-rp {lut_recall_fname} -sc {my_params.dom1} -ec {my_params.dom2} -s {src} -pd {my_params.pd} -fd 3 "
+      f"-br {my_params.fitrange} -peakthresh {my_params.peakthresh} -rb 1 -hist {my_params.prefix} "
+      f"-guideSigma {my_params.guideSigma} -fgf {Tail} -hough 0  -exclude_energy 1085.793,1112.070"
   )
   ```
 - Important flags (can be used independently):
@@ -85,6 +86,7 @@ This document outlines the workflow for energy calibration and spectrum analysis
 
 ## Working Directory Structure
 
+
 The typical working environment follows this directory structure:
 
 ```
@@ -94,13 +96,13 @@ s7/                           # Server directory (e.g., s7, s9, etc.)
 │   ├── run171_0_eliadeS7.root
 │   └── ...
 └── selector_yourname/       # Your working directory
-    ├── run_me.sh           # Script for uniform LUT processing
-    ├── py_me.py            # Script for individual LUT processing
-    ├── LUT_ELIADE          # Symbolic link to onlineEliade
-    ├── LUT_RECALL          # Symbolic link to onlineEliade
-    ├── selected_run_*_calib/  # Generated calibration directories
-    └── ...                 # Analysis outputs and processed files
+   ├── run_me.sh           # Script for uniform LUT processing
+   ├── py_me.py            # Script for individual LUT processing
+   ├── selected_run_*_calib/  # Generated calibration directories
+   └── ...                 # Analysis outputs and processed files
 ```
+
+**Note:** The `LUT_ELIADE` and `LUT_RECALL` symbolic links are located in the `py_calib` directory, not in the analysis working directory. Ensure these links are set up in `~/py_calib` as described in the setup section.
 
 ### Working Process:
 - **Work from**: `selector_yourname/` directory
@@ -152,6 +154,14 @@ ln -s ~/onlineEliade/path/to/LUT_RECALL.json LUT_RECALL
    - Script loops through each raw ROOT file
    - Applies same LUT_ELIADE configuration to all volumes
    - Executes EliadeSorting for each file individually
+   
+   **Example command:**
+   ```bash
+   ./run_me_s7_cebr.sh 191 191 0 169
+   ```
+   - Arguments: `start_run end_run start_volume end_volume`
+   - This processes run 191 for volumes 0 through 169
+
 2. **Output**: Selected ROOT files (e.g., `selected_run_187_0_eliadeS7.root`) containing `mDelila_raw` spectra appear in your `selector_yourname/` working directory
 
 > **Note**: `mDelila_raw` spectra are independent of LUT_ELIADE calibration parameters
@@ -163,13 +173,71 @@ ln -s ~/onlineEliade/path/to/LUT_RECALL.json LUT_RECALL
    - Inspect `mDelila_raw` spectra to optimize parameters
 2. Run `py_calib_batch --calib` to analyze spectra and calculate polynomial coefficients
    - py_calib_batch handles source information and timing data using run tables and setup files in its directory
-3. Run `py_calib_batch --plots --processjson` to evaluate calibration quality
-4. **Output**: `_calib` directories containing JSON files with polynomial coefficients
+   
+   **Example command:**
+   ```bash
+   py_b -s 7 -r 191 -d 101 140 -vol 0 169 -prefix mDelila_raw --calib
+   ```
+   - `-s 7`: Server number (S7)
+   - `-r 191`: Run number
+   - `-d 101 140`: Detector range from 101 to 140
+   - `-vol 0 169`: Volume range from 0 to 169
+   - `-prefix mDelila_raw`: Histogram prefix (raw spectra)
+   - `--calib`: Perform calibration analysis
+
+3. **Output**: `_calib` directories containing JSON files with polynomial coefficients
 
 > **Note**: If some volumes fail calibration, you can handle them manually, adjust LUT_RECALL parameters, or review your setup configuration.
 
+### Understanding GammaSet Terminal Output
+
+During the calibration analysis, GammaSet provides detailed real-time feedback for each volume processed:
+
+```
+🏛️  Domain 112: 20 found, 9 filtered, 4 calibrated ✅ (4.70e+00, 2.10e-01), 📊 P/T=0.298
+🏛️  Domain 113: 20 found, 8 filtered, 4 calibrated ✅ (5.14e+00, 2.40e-01), 📊 P/T=0.362
+```
+
+**Output Explanation:**
+- **20 found**: Total peaks detected by the peak detection algorithm
+- **9 filtered**: Peaks remaining after quality filtering (amplitude, width, etc.)
+- **4 calibrated**: Peaks successfully matched to reference energies for calibration
+- **(4.70e+00, 2.10e-01)**: Calibration polynomial coefficients
+- **P/T=0.298**: Peak-to-total ratio (quality metric)
+
+**Warning Messages:**
+GammaSet issues warnings when peaks are matched but with poor quality. This commonly occurs with:
+- **Combined/merged peaks** (especially in scintillator detectors)
+- **Overlapping gamma lines**
+- **Background artifacts**
+
+**Recommended Action for Warnings:**
+If you encounter poorly matched peaks, exclude problematic reference energies by modifying the py_calib configuration file:
+```python
+# In py_calib file, add exclude_energy parameter to the command line:
+f"-exclude_energy 1085.793,1112.070"
+```
+Example energies to commonly exclude:
+- `121.78`: Often problematic in scintillator detectors
+- `344.28`: May overlap with other peaks
+- `1085.793,1112.070`: High-energy peaks that may be poorly resolved
+
+This removes unreliable reference peaks from the calibration process, improving overall calibration quality.
+
 ### Step 3: Update LUT_ELIADE Files
 1. Run `py_calib_batch --update-lut` to generate volume-specific LUT files
+   
+   **Example command:**
+   ```bash
+   py_b -s 7 -r 191 -d 101 140 -vol 0 169 -prefix mDelila_raw --update-lut
+   ```
+   - `-s 7`: Server number (S7)
+   - `-r 191`: Run number
+   - `-d 101 140`: Detector range from 101 to 140
+   - `-vol 0 169`: Volume range from 0 to 169
+   - `-prefix mDelila_raw`: Histogram prefix (raw spectra)
+   - `--update-lut`: Generate updated LUT files with calibration data
+
 2. Move generated directory to `onlineEliade/Lookuptables/<server>/`
 3. **Output**: Updated LUT files for production use
 
@@ -178,10 +246,27 @@ ln -s ~/onlineEliade/path/to/LUT_RECALL.json LUT_RECALL
    - Script sets volume-specific LUT_ELIADE symbolic links for each file
    - Executes EliadeSorting for each file with appropriate LUT configuration
    - Loops through all files to apply individual detector calibrations
+   
+   **Example command:**
+   ```bash
+   ./py_me_s7_cebr.py 191 191 0 169
+   ```
+   - Arguments: `start_run end_run start_volume end_volume`
+   - This processes run 191 for volumes 0 through 169 with individual calibrations
+
 2. **Output**: ROOT files containing calibrated `mDelila` spectra for each volume
 
 ### Step 5: Extract Measurement Times
 1. Run `bulk_extract_times.py` in the directory containing raw ROOT files
+   
+   **Example command:**
+   ```bash
+   python3 ~/py_calib/tools/bulk_extract_times.py -s 7 -r 191 -vmin 0 -vmax 169
+   ```
+   - `-s 7`: Server number (S7)
+   - `-r 191`: Run number
+   - `-vmin 0 -vmax 169`: Volume range from 0 to 169
+
 2. Copy generated JSON timing file to analysis directory
 3. **Output**: JSON file with measurement duration data for each volume
 
@@ -189,6 +274,18 @@ ln -s ~/onlineEliade/path/to/LUT_RECALL.json LUT_RECALL
 
 ### Step 6: Verify Calibration Quality
 1. Run `py_calib_batch --enerplots` with timing JSON file present
+   
+   **Example command:**
+   ```bash
+   py_b -s 7 -r 191 -d 101 140 -vol 0 169 -prefix mDelila --enerplots
+   ```
+   - `-s 7`: Server number (S7)
+   - `-r 191`: Run number
+   - `-d 101 140`: Detector range from 101 to 140
+   - `-vol 0 169`: Volume range from 0 to 169
+   - `-prefix mDelila`: Histogram prefix (calibrated spectra)
+   - `--enerplots`: Generate energy shift plots
+
 2. Analyze plots to verify:
    - Energy peak alignment across volumes (spread between energy points should be reasonably large)
    - Calibration consistency over time
