@@ -1,6 +1,3 @@
-# Use Andrei N. 
-
-    git clone https://github.com/ZeEzTw/RootCalib.git
 
 # Use Andrei P.
 
@@ -349,3 +346,8 @@ A: You have several options:
 - Ensure timing data is present before running `--enerplots`
 - Validate energy peak alignment within expected tolerances
 - Check calibration polynomial coefficients for physical reasonableness
+
+
+# Use Andrei N. 
+
+    git clone https://github.com/ZeEzTw/RootCalib.git
