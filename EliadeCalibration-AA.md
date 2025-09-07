@@ -60,6 +60,10 @@ This document outlines the workflow for energy calibration and spectrum analysis
 **EliadeSorting**
 - Converts raw ROOT files to selected spectra using LUT parameters
 
+**Merging Scripts**
+- `merge_selected.py`: Combines calibrated spectra from multiple volumes into a single ROOT file
+- `file_merging.py`: Alternative merging tool from `EliadeSorting/EliadeTools/`
+
 ### Configuration Files
 
 **LUT_ELIADE**
@@ -139,6 +143,7 @@ ln -s ~/onlineEliade/path/to/LUT_RECALL.json LUT_RECALL
 
 ### Getting Scripts
 - `run_me.sh` and `py_me.py`: Obtain these from other servers/users or existing analysis directories
+- `merge_selected.py`: Obtain from other servers/users or existing analysis directories
 - `bulk_extract_times.py`: Located in the py_calib repository
 
 ---
@@ -184,7 +189,13 @@ ln -s ~/onlineEliade/path/to/LUT_RECALL.json LUT_RECALL
 
 3. **Output**: `_calib` directories containing JSON files with polynomial coefficients
 
-> **Note**: If some volumes fail calibration, you can handle them manually, adjust LUT_RECALL parameters, or review your setup configuration.
+**Troubleshooting Resources:**
+Each `_calib` directory contains a `troubleshooting/` folder with:
+- **Fit plots**: Visual representations of individual peak fits
+- **Detailed analysis text file**: Comprehensive analysis results and diagnostic information
+- These resources are invaluable for debugging calibration issues and understanding peak fitting quality
+
+> **Note**: If some volumes fail calibration, you can handle them manually, adjust LUT_RECALL parameters, or review your setup configuration. Check the `troubleshooting/` folder for detailed diagnostic information.
 
 ### Understanding GammaSet Terminal Output
 
@@ -270,9 +281,18 @@ This removes unreliable reference peaks from the calibration process, improving 
 > **Required for Step 6**
 
 ### Step 6: Verify Calibration Quality
-1. Run `py_calib_batch --enerplots` with timing JSON file present
-   
-   **Example command:**
+
+**Important:**  
+Before running `py_calib_batch --enerplots`, you must first analyze the calibrated spectra using the `--calib` flag. The `--enerplots` flag needs to read the `_calib` directories, and they need to have analyzed the calibrated plots. When you analyze a calibrated plot, you can see where the peak is and what energy it's supposed to be, which is why we need to run the `--calib` command on the calibrated `mDelila` spectra.
+
+1. **Analyze calibrated spectra:**
+   ```bash
+   py_b -s 7 -r 191 -d 101 140 -vol 0 169 -prefix mDelila --calib
+   ```
+   - This command analyzes the calibrated `mDelila` spectra and creates `_calib` directories containing peak positions and expected energies.
+   - **Note:** This will override the existing `_calib` directories from when you analyzed `mDelila_raw` spectra in Step 2.
+
+2. **Generate energy shift plots:**
    ```bash
    py_b -s 7 -r 191 -d 101 140 -vol 0 169 -prefix mDelila --enerplots
    ```
@@ -281,9 +301,9 @@ This removes unreliable reference peaks from the calibration process, improving 
    - `-d 101 140`: Detector range from 101 to 140
    - `-vol 0 169`: Volume range from 0 to 169
    - `-prefix mDelila`: Histogram prefix (calibrated spectra)
-   - `--enerplots`: Generate energy shift plots
+   - `--enerplots`: Generate energy shift plots (requires timing JSON file and `_calib` directories from previous step)
 
-2. Analyze plots to verify:
+3. **Analyze plots to verify:**
    - Energy peak alignment across volumes (spread between energy points should be reasonably large)
    - Calibration consistency over time
    - Absence of systematic anomalies
@@ -347,6 +367,42 @@ A: You have several options:
 - Validate energy peak alignment within expected tolerances
 - Check calibration polynomial coefficients for physical reasonableness
 
+---
+
+## Single File Analysis and Plotting
+
+For detailed analysis of individual spectrum files, you can combine multiple flags to generate comprehensive plots and analysis results in a single command.
+
+### Comprehensive Analysis Command
+
+```bash
+py_b -s 7 -r 191 -d 101 140 -vol 0 169 -prefix mDelila --calib --processjson --plots
+```
+
+This command simultaneously performs:
+- `--calib`: Peak detection, fitting, and calibration analysis
+- `--processjson`: Process analysis results and generate data files
+- `--plots`: Create visualization plots
+
+### Generated Plots
+
+The combined analysis simultaneously generates comprehensive plots for:
+
+1. **Efficiency Plots**: Detection efficiency across energy ranges
+2. **Peak-to-Total Ratio Plots**: Background-to-peak signal quality metrics visualization
+3. **Calibration Plots**: Polynomial coefficients and energy calibration visualization (if analyzing uncalibrated data)
+4. **Resolution Plots**: Energy resolution as a function of energy
+
+### Use Cases
+
+- **Initial spectrum assessment**: Quick overview of data quality and calibration status
+- **Quality control**: Verify analysis parameters before batch processing
+- **Detailed investigation**: In-depth analysis of specific problematic spectra
+- **Documentation**: Generate plots for reports and presentations
+
+> **Note**: This approach is particularly useful for troubleshooting and parameter optimization before running full batch analyses.
+
+---
 
 # Use Andrei N. 
 
