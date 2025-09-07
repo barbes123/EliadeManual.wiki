@@ -12,7 +12,7 @@ Cd to GammaSet
 
 Compilation
 
-    g++ -g -O0 -o gammaset gammaset.cpp ./src/*.cpp -I./include `root-config --glibs --cflags --libs`
+    g++ -g -O0 -o gammaset gammaset.cpp ./src/*.cpp ./wavelib/src/*.c -I./include -I./wavelib/header `root-config --glibs --cflags --libs`
 
 
 # GammaSet Spectrum Analysis Workflow
