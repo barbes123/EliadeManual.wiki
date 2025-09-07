@@ -2,7 +2,7 @@
 # Use Andrei P.
 
     git clone https://github.com/32-Byte/GammaSet.git
-    git submodule update --init --recursive
+
 
 
 
@@ -12,6 +12,7 @@ Cd to GammaSet
 
 Compilation
 
+    git submodule update --init --recursive
     g++ -g -O0 -o gammaset gammaset.cpp ./src/*.cpp ./wavelib/src/*.c -I./include -I./wavelib/header `root-config --glibs --cflags --libs`
 
 
