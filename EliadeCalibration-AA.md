@@ -1,21 +1,3 @@
-
-# Use Andrei P.
-
-    git clone https://github.com/32-Byte/GammaSet.git
-
-
-
-
-Cd to GammaSet
-    
-    cd GammaSet/
-
-Compilation
-
-    git submodule update --init --recursive
-    g++ -g -O0 -o gammaset gammaset.cpp ./src/*.cpp ./wavelib/src/*.c -I./include -I./wavelib/header `root-config --glibs --cflags --libs`
-
-
 # GammaSet Spectrum Analysis Workflow
 
 ## Table of Contents
@@ -65,7 +47,11 @@ This document outlines the workflow for energy calibration and spectrum analysis
 - `merge_selected.py`: Combines calibrated spectra from multiple volumes into a single ROOT file
 - `file_merging.py`: Alternative merging tool from `EliadeSorting/EliadeTools/`
 
-### Configuration Files
+### Helper and Configuration Files
+
+**start_me.C**
+- Helper C++ macro used by both `run_me.sh` and `py_me.py` scripts for spectrum processing tasks
+- Must be present in your working directory alongside `run_me.sh` and `py_me.py`
 
 **LUT_ELIADE**
 - Controls spectrum conversion parameters in EliadeSorting
@@ -100,6 +86,7 @@ s7/                           # Server directory (e.g., s7, s9, etc.)
 └── selector_yourname/       # Your working directory
    ├── run_me.sh           # Script for uniform LUT processing
    ├── py_me.py            # Script for individual LUT processing
+   ├── start_me.C          # Helper macro used by run_me and py_me
    ├── selected_run_*_calib/  # Generated calibration directories
    └── ...                 # Analysis outputs and processed files
 ```
@@ -109,7 +96,7 @@ s7/                           # Server directory (e.g., s7, s9, etc.)
 ### Working Process:
 - **Work from**: `selector_yourname/` directory
 - **Raw data location**: `../root_files/` (parent directory)
-- **Processing scripts**: Execute `run_me.sh` or `py_me.py` from `selector_yourname/`
+- **Processing scripts**: Execute `run_me.sh` or `py_me.py` from `selector_yourname/` (these require `start_me.C` to be present in the same directory)
 - **Output location**: Selected files and analysis results appear in `selector_yourname/`
 
 This structure keeps your analysis work separate from the raw data while maintaining easy access to source files.
@@ -143,7 +130,7 @@ ln -s ~/onlineEliade/path/to/LUT_RECALL.json LUT_RECALL
 > **Note**: The LUT files exist in both locations - the working copies are in `py_calib` as symbolic links, while the master files are stored in the `onlineEliade` repository.
 
 ### Getting Scripts
-- `run_me.sh` and `py_me.py`: Obtain these from other servers/users or existing analysis directories
+- `run_me.sh`, `py_me.py`, and `start_me.C`: Obtain these from other servers/users or existing analysis directories
 - `merge_selected.py`: Obtain from other servers/users or existing analysis directories
 - `bulk_extract_times.py`: Located in the py_calib repository
 
@@ -152,7 +139,7 @@ ln -s ~/onlineEliade/path/to/LUT_RECALL.json LUT_RECALL
 ## Workflow Steps
 
 ### Step 1: Convert Raw Files to Selected Spectra
-1. Execute `run_me.sh` to set up uniform LUT_ELIADE symbolic links and process all files
+1. Execute `run_me.sh` (requires `start_me.C` in the same directory) to set up uniform LUT_ELIADE symbolic links and process all files
    - Script automatically finds raw ROOT files in `../root_files/` directory
    - Script loops through each raw ROOT file
    - Applies same LUT_ELIADE configuration to all volumes
@@ -251,7 +238,7 @@ This removes unreliable reference peaks from the calibration process, improving 
 3. **Output**: Updated LUT files for production use
 
 ### Step 4: Generate Calibrated Spectra
-1. Execute `py_me.py` to process files with volume-specific calibrations
+1. Execute `py_me.py` (requires `start_me.C` in the same directory) to process files with volume-specific calibrations
    - Script sets volume-specific LUT_ELIADE symbolic links for each file
    - Executes EliadeSorting for each file with appropriate LUT configuration
    - Loops through all files to apply individual detector calibrations
