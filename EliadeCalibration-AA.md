@@ -299,6 +299,7 @@ Before running `py_calib_batch --enerplots`, you must first analyze the calibrat
 
 ### Step 7: Merge Calibrated Files
 1. Run `file_merging.py` from `EliadeSorting/EliadeTools/`
+./merge_selected.py 189 189 0 5 7
 2. **Output**: Single merged ROOT file containing summed spectra
 
 ---
