@@ -1,17 +1,28 @@
-## Use Andrei P./Install GammaSet
-   ```bash
+# Installing and Building GammaSet
+
+## 1. Clone the Repository
+
+```bash
 git clone https://github.com/32-Byte/GammaSet.git
-git submodule update --init --recursive
-   ```
-## Cd to GammaSet
-
 cd GammaSet/
+```
 
-## Compilation
-   ```bash
-g++ -g -O0 -o gammaset gammaset.cpp ./src/*.cpp ./wavelib/src/*.c -I./include -I./wavelib/header `root-config --glibs --cflags --libs`
-   ```
+## 2. Initialize Submodules
 
+```bash
+git submodule update --init --recursive
+```
+
+## 3. Compile GammaSet
+
+```bash
+g++ -g -O0 -o gammaset gammaset.cpp ./src/*.cpp ./wavelib/src/*.c \
+    -I./include -I./wavelib/header `root-config --glibs --cflags --libs`
+```
+
+**Note:** Make sure that ROOT is installed and `root-config` is available in your system PATH.
+
+---
 
 
 # GammaSet Spectrum Analysis Workflow
