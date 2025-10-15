@@ -1,4 +1,4 @@
-##Use Andrei P./Install GammaSet
+## Use Andrei P./Install GammaSet
    ```bash
 git clone https://github.com/32-Byte/GammaSet.git
 git submodule update --init --recursive
